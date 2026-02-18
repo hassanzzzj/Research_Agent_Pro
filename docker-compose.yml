@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  research-agent:
+    build: .
+    container_name: adk_agent_container
+    ports:
+      - "8080:8080"
+    # volumes HATA DIYA — yeh installed packages ko overwrite kar raha tha
+    # Agar code changes karni hain toh 'docker-compose up --build' use karo
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    restart: always
